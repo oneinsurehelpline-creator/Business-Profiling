@@ -1,0 +1,36 @@
+# systemd unit for a bare-metal / VM deployment (no Docker).
+#
+#   sudo cp deploy/oneinsure-dashboard.service.example /etc/systemd/system/oneinsure-dashboard.service
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now oneinsure-dashboard
+#   journalctl -u oneinsure-dashboard -f
+
+[Unit]
+Description=OneInsure Business Profiling Dashboard
+After=network.target
+
+[Service]
+Type=simple
+User=oneinsure
+Group=oneinsure
+WorkingDirectory=/opt/oneinsure-dashboard
+ExecStart=/usr/bin/node server/server.js
+Restart=on-failure
+RestartSec=5
+
+Environment=NODE_ENV=production
+Environment=PORT=8080
+Environment=HOST=127.0.0.1
+Environment=DATA_DIR=/opt/oneinsure-dashboard/data
+Environment=TRUST_PROXY=1
+Environment=TZ=Asia/Kolkata
+# Environment=UPLOAD_TOKEN=change-me
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/oneinsure-dashboard/data
+
+[Install]
+WantedBy=multi-user.target

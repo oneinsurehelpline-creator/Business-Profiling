@@ -1,0 +1,20 @@
+node_modules/
+npm-debug.log*
+
+# Generated — rebuild with `npm run vendor`
+public/vendor/
+
+# Generated — rebuild with `npm run build-data -- <file.xlsx>`
+# The dataset holds customer PANs and names. It does not belong in git.
+data/dashboard-data.json
+data/backups/
+data/*.tmp-*
+
+# Source workbooks: same reason.
+data/raw/
+*.xlsx
+*.xls
+!pipeline/fixtures/*.xlsx
+
+.env
+.DS_Store

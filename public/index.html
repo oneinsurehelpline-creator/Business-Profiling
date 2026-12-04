@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OneInsure · Business Profiling Dashboard</title>
+<meta name="description" content="Internal management dashboard for OneInsure (Robinhood Insurance Broker Ltd.) — premium, volume, quality, sourcing and concentration.">
+<link rel="icon" href="assets/logo.png">
+<!-- Everything below is self-hosted: no CDN, no Google Fonts. The dashboard must render
+     identically on an internal network with no outbound access. -->
+<link rel="stylesheet" href="vendor/montserrat.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<script src="vendor/chart.umd.min.js"></script>
+<script src="vendor/chartjs-plugin-datalabels.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+</head>
+<body data-lens="w" class="locked">
+
+<div class="login" id="login" hidden>
+  <form class="login-card" id="loginForm" autocomplete="off" novalidate>
+    <img class="login-logo" src="assets/logo.png" alt="OneInsure">
+    <h2>Sign in</h2>
+    <p class="login-sub" id="loginSub">Business Profiling Dashboard · enter your employee ID to receive a one-time password.</p>
+
+    <label for="empId">Employee ID</label>
+    <input id="empId" name="employeeId" inputmode="text" autocapitalize="characters" maxlength="20" required>
+
+    <div id="otpBlock" hidden>
+      <label for="otp">One-time password</label>
+      <input id="otp" name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" pattern="[0-9]*" required>
+      <div class="login-links">
+        <button type="button" class="linkbtn" id="resendBtn" disabled>Resend OTP</button>
+        <button type="button" class="linkbtn" id="changeIdBtn">Change employee ID</button>
+      </div>
+    </div>
+
+    <div class="login-msg" id="loginMsg" role="alert"></div>
+    <button class="btn primary login-go" id="loginGo" type="submit">Send OTP</button>
+    <div class="login-foot">Confidential — for internal management review</div>
+  </form>
+</div>
+
+<header class="masthead">
+  <div class="mast-top">
+    <div class="brand">
+      <img class="brand-mark" src="assets/logo.png" alt="OneInsure">
+      <div>
+        <h1>Business Profiling Dashboard</h1>
+        <div class="sub">OneInsure · Robinhood Insurance Broker Ltd.</div>
+      </div>
+    </div>
+    <div class="mast-spacer"></div>
+    <div style="display:flex;align-items:center">
+      <span class="lens-tag">Metric lens</span>
+      <div class="lens" role="group" aria-label="Metric lens">
+        <button id="lensW" class="on" onclick="setLens('w')">WAPI (Excl ST)</button>
+        <button id="lensAW" onclick="setLens('aw')">Adjusted WAPI</button>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <button class="refresh-btn" onclick="openUpload()">⟳&nbsp; Load new month's data</button>
+      <div class="data-stamp" id="dataStamp"></div>
+    </div>
+    <div class="whoami" id="whoami" hidden>
+      <span id="whoamiId"></span>
+      <button class="refresh-btn" onclick="logout()">Sign out</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs"></nav>
+</header>
+
+<div class="filterbar" id="filterbar"></div>
+
+<main id="pages"></main>
+
+<div class="footer">OneInsure Business Profiling · Insurance products only (MF excluded) · Figures in ₹ · Confidential — for internal management review</div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <h3>Load new month's data</h3>
+    <p>Drop the latest tracker Excel file (same format — raw or cleaned). It is cleaned, MF rows are dropped, every visual redraws, and the result is saved on the server so the whole team sees it.</p>
+    <div class="dropzone" id="dropzone">
+      <b>Drop .xlsx here</b> or click to browse
+      <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none">
+    </div>
+    <div class="upload-status" id="uploadStatus"></div>
+    <div class="row">
+      <button class="btn ghost" onclick="closeUpload()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="dataModalBg">
+  <div class="modal" style="width:min(720px,92vw)">
+    <h3 id="dataModalTitle">Chart data</h3>
+    <p id="dataModalSub" style="margin:4px 0 14px"></p>
+    <div class="tscroll" style="max-height:56vh;overflow:auto"><table class="tbl" id="dataModalTbl"></table></div>
+    <div class="row">
+      <button class="btn ghost" onclick="closeDataModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Classic scripts, no bundler. Load order matters: config defines the globals the rest share. -->
+<script src="js/core/config.js"></script>
+<script src="js/core/format.js"></script>
+<script src="js/core/data.js"></script>
+<script src="js/core/charts.js"></script>
+<script src="js/core/table.js"></script>
+<script src="js/core/filters.js"></script>
+<script src="js/core/navigation.js"></script>
+<script src="js/pages/executive-overview.js"></script>
+<script src="js/pages/insurer.js"></script>
+<script src="js/pages/product-vertical.js"></script>
+<script src="js/pages/business-quality.js"></script>
+<script src="js/pages/sourcing.js"></script>
+<script src="js/pages/advisor.js"></script>
+<script src="js/pages/concentration.js"></script>
+<script src="js/pages/drill-through.js"></script>
+<script src="js/core/transform.js"></script>
+<script src="js/core/upload.js"></script>
+<script src="js/core/auth.js"></script>
+<script src="js/core/boot.js"></script>
+</body>
+</html>

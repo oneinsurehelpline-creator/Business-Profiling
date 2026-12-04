@@ -1,0 +1,9 @@
+node_modules
+public/vendor
+data/backups
+data/dashboard-data.json
+data/raw
+.git
+.env
+*.xlsx
+*.xls
